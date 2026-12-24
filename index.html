@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f8fc" />
+  <title>FocusLog — Study Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top"><span class="brand-mark">F</span><span>focus<span class="brand-light">log</span></span></a>
+      <div class="topbar-right"><span class="cloud-status" id="cloudStatus"><i></i> Connecting…</span><button class="text-button hidden" id="signOutBtn">Sign out</button></div>
+    </header>
+
+    <main id="top">
+      <section class="welcome-row">
+        <div><p class="eyebrow">YOUR PERSONAL STUDY SPACE</p><h1>Make today <span>count.</span></h1><p class="subheading">One focused session at a time. Your progress adds up.</p></div>
+        <div class="date-chip" id="todayLabel">Today</div>
+      </section>
+
+      <section class="auth-card" id="authCard">
+        <div class="auth-copy"><span class="auth-icon">✦</span><div><h2>Save your progress in the cloud</h2><p>Create an account or sign in to keep your sessions synced across devices.</p></div></div>
+        <div class="auth-form"><input id="emailInput" type="email" placeholder="Email address" autocomplete="email"><input id="passwordInput" type="password" placeholder="Password (6+ characters)" autocomplete="current-password"><div class="auth-actions"><button class="button button-primary" id="signInBtn">Sign in</button><button class="button button-quiet" id="signUpBtn">Create account</button></div><p class="auth-message" id="authMessage"></p></div>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel timer-panel">
+          <div class="panel-heading"><div><p class="eyebrow">CURRENT SESSION</p><h2>Focus timer</h2></div><span class="live-pill" id="timerState"><i></i> Ready</span></div>
+          <label class="field-label" for="subjectInput">What are you studying?</label>
+          <input class="subject-input" id="subjectInput" maxlength="60" placeholder="e.g. Operating Systems" value="Study session">
+          <div class="timer-face"><div class="timer-ring"><svg viewBox="0 0 240 240" aria-hidden="true"><circle class="ring-track" cx="120" cy="120" r="108"></circle><circle class="ring-progress" id="ringProgress" cx="120" cy="120" r="108"></circle></svg><div class="timer-content"><span class="timer-caption" id="timerCaption">READY WHEN YOU ARE</span><strong id="timerDisplay">00:00:00</strong><span class="timer-sub" id="timerSub">Your next hour starts here.</span></div></div></div>
+          <div class="timer-actions"><button class="button button-primary button-start" id="startBtn">▶ Start focus</button><button class="button button-secondary" id="pauseBtn" disabled>Ⅱ Pause</button><button class="button button-quiet" id="resetBtn">Reset</button><button class="button button-quiet" id="saveBtn">✓ Save</button></div>
+          <p class="timer-note">Tip: choose one subject and stay with it until you pause.</p>
+        </article>
+
+        <article class="panel analytics-panel">
+          <div class="panel-heading"><div><p class="eyebrow">YOUR CONSISTENCY</p><h2>Study overview</h2></div><span class="period-label">Last 7 days</span></div>
+          <div class="stat-grid"><div class="stat-card"><span>Total focus time</span><strong id="weekHours">0h 0m</strong><small>Last 7 days</small></div><div class="stat-card"><span>Sessions completed</span><strong id="weekSessions">0</strong><small>Last 7 days</small></div><div class="stat-card"><span>Daily average</span><strong id="dailyAverage">0m</strong><small>Last 7 days</small></div><div class="stat-card"><span>Best day</span><strong id="bestDay">—</strong><small>By focus time</small></div></div>
+          <div class="chart-heading"><div><h3>Daily focus</h3><span>Hours studied each day</span></div><span class="chart-total" id="chartTotal">0h total</span></div>
+          <div class="bar-chart" id="barChart" aria-label="Study hours over the last seven days"></div>
+        </article>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="panel-heading history-heading"><div><p class="eyebrow">YOUR STUDY JOURNAL</p><h2>Recent sessions</h2></div><span class="session-count" id="sessionCount">0 sessions</span></div>
+        <div class="history-table-wrap"><table><thead><tr><th>SUBJECT</th><th>DATE</th><th>DURATION</th><th></th></tr></thead><tbody id="historyBody"><tr><td colspan="4" class="empty-state">Your completed sessions will appear here.</td></tr></tbody></table></div>
+        <p class="history-footnote" id="historyFootnote">Sign in to sync your study history securely.</p>
+      </section>
+      <footer>Built for small steps and big goals <span>✦</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
